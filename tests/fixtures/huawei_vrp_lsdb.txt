@@ -1,0 +1,77 @@
+                        Database information for ISIS(1)
+                        --------------------------------
+
+                          Level-2 Link State Database
+
+LSPID                 Seq Num      Checksum      Holdtime      Length  ATT/P/OL
+-------------------------------------------------------------------------------
+1921.6800.1001.00-00* 0x0000002f   0x41a2        1189          248     0/0/0
+  AREA ADDR: 49.0001
+  HOSTNAME : PE1-BJ
+  Node-MSD : 10
+  Flex-Algo: 128
+  SRv6 Locator: 2001:db8:1001::/48   Metric: 0
+  Prefix-SID: 10.0.0.1/32, Algo: 0, Index/Label: 16001
+  NBR  ID  : 1921.6800.1001.01    Cost: 10
+    Link Delay: 100 us
+  NBR  ID  : 1921.6800.1004.00    Cost: 5
+    Link Delay: 50 us
+
+1921.6800.1001.01-00  0x00000012   0x98b1        1104          112     0/0/0
+  NBR  ID  : 1921.6800.1001.00    Cost: 0
+  NBR  ID  : 1921.6800.1002.00    Cost: 0
+  NBR  ID  : 1921.6800.1003.00    Cost: 0
+
+1921.6800.1002.00-00  0x00000031   0x55c0        1155          256     0/0/0
+  HOSTNAME : P1-SH
+  Node-MSD : 10
+  Flex-Algo: 128
+  SRv6 Locator: 2001:db8:1002::/48   Metric: 0
+  Prefix-SID: 10.0.0.2/32, Algo: 0, Index/Label: 16002
+  NBR  ID  : 1921.6800.1001.01    Cost: 10
+    Link Delay: 100 us
+  NBR  ID  : 1921.6800.1005.00    Cost: 20
+    Link Delay: 900 us
+    Admin Group: 0x1
+    Adj-SID: 48025
+
+1921.6800.1003.00-00  0x0000001c   0x62d9        1120          256     0/0/0
+  HOSTNAME : P2-GZ
+  Node-MSD : 10
+  Flex-Algo: 128
+  SRv6 Locator: 2001:db8:1003::/48   Metric: 0
+  Prefix-SID: 10.0.0.3/32, Algo: 0, Index/Label: 16003
+  NBR  ID  : 1921.6800.1001.01    Cost: 10
+    Link Delay: 100 us
+  NBR  ID  : 1921.6800.1005.00    Cost: 20
+    Link Delay: 250 us
+    Admin Group: 0x2
+    Adj-SID: 48035
+
+1921.6800.1004.00-00  0x00000009   0x19f3        1099          224     0/0/1
+  HOSTNAME : P3-CD-OL
+  Node-MSD : 10
+  Flex-Algo: 128
+  SRv6 Locator: 2001:db8:1004::/48   Metric: 0
+  Prefix-SID: 10.0.0.4/32, Algo: 0, Index/Label: 16004
+  NBR  ID  : 1921.6800.1001.00    Cost: 5
+    Link Delay: 50 us
+  NBR  ID  : 1921.6800.1005.00    Cost: 5
+    Link Delay: 50 us
+
+1921.6800.1005.00-00  0x00000044   0x77e1        1171          272     0/0/0
+  HOSTNAME : PE2-SZ
+  Node-MSD : 10
+  Flex-Algo: 128
+  SRv6 Locator: 2001:db8:1005::/48   Metric: 0
+  Prefix-SID: 10.0.0.5/32, Algo: 0, Index/Label: 16005
+  NBR  ID  : 1921.6800.1002.00    Cost: 20
+    Link Delay: 900 us
+    Admin Group: 0x1
+    Adj-SID: 48052
+  NBR  ID  : 1921.6800.1003.00    Cost: 20
+    Link Delay: 250 us
+    Admin Group: 0x2
+    Adj-SID: 48053
+  NBR  ID  : 1921.6800.1004.00    Cost: 5
+    Link Delay: 50 us

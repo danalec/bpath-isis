@@ -1,0 +1,64 @@
+# Containerlab topology: 6-router Service Provider IS-IS Level-2 Backbone
+# Features:
+#   - Shared multi-access broadcast Ethernet LAN (`lan1`) electing a real DIS
+#     pseudonode (`p2-gz.01`) across `pe1-bj`, `p1-sh`, and `p2-gz`
+#   - Point-to-point core links (`isis network point-to-point`)
+#   - Maintenance router `p3-cd-ol` advertising ISO 10589 `set-overload-bit`
+#   - Segment Routing (`segment-routing on`, SRGB 16000-23999) + TI-LFA FRR
+#   - Asymmetric ring detour `p4-wh` forcing multi-hop post-convergence repair
+#
+# Usage:
+#   sudo containerlab deploy -t labs/containerlab/isis-sp-backbone.clab.yml
+#   python3 tools/verify_live_frr.py --driver clab
+#   sudo containerlab destroy -t labs/containerlab/isis-sp-backbone.clab.yml
+#
+# Or without Containerlab installed (pure Docker engine):
+#   python3 tools/verify_live_frr.py --driver docker
+
+name: isis-sp-backbone
+
+topology:
+  defaults:
+    kind: linux
+    image: quay.io/frrouting/frr:10.2.1
+  nodes:
+    lan1:
+      kind: bridge
+
+    pe1-bj:
+      binds:
+        - configs/daemons:/etc/frr/daemons:ro
+        - configs/pe1-bj/frr.conf:/etc/frr/frr.conf:ro
+    p1-sh:
+      binds:
+        - configs/daemons:/etc/frr/daemons:ro
+        - configs/p1-sh/frr.conf:/etc/frr/frr.conf:ro
+    p2-gz:
+      binds:
+        - configs/daemons:/etc/frr/daemons:ro
+        - configs/p2-gz/frr.conf:/etc/frr/frr.conf:ro
+    p3-cd-ol:
+      binds:
+        - configs/daemons:/etc/frr/daemons:ro
+        - configs/p3-cd-ol/frr.conf:/etc/frr/frr.conf:ro
+    pe2-sz:
+      binds:
+        - configs/daemons:/etc/frr/daemons:ro
+        - configs/pe2-sz/frr.conf:/etc/frr/frr.conf:ro
+    p4-wh:
+      binds:
+        - configs/daemons:/etc/frr/daemons:ro
+        - configs/p4-wh/frr.conf:/etc/frr/frr.conf:ro
+
+  links:
+    # Shared broadcast Ethernet LAN-1 (elects DIS pseudonode p2-gz.01)
+    - endpoints: ["pe1-bj:eth1", "lan1:eth1"]
+    - endpoints: ["p1-sh:eth1", "lan1:eth2"]
+    - endpoints: ["p2-gz:eth1", "lan1:eth3"]
+    # Point-to-point core & ring links
+    - endpoints: ["pe1-bj:eth2", "p3-cd-ol:eth1"]
+    - endpoints: ["pe1-bj:eth3", "p4-wh:eth1"]
+    - endpoints: ["p1-sh:eth2", "pe2-sz:eth1"]
+    - endpoints: ["p2-gz:eth2", "pe2-sz:eth2"]
+    - endpoints: ["p3-cd-ol:eth2", "pe2-sz:eth3"]
+    - endpoints: ["pe2-sz:eth4", "p4-wh:eth2"]

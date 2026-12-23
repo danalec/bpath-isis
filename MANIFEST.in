@@ -1,0 +1,18 @@
+include LICENSE README.md SECURITY.md CONTRIBUTING.md CITATION.cff pyproject.toml setup.py CMakeLists.txt
+include include/*.h
+include deps/bpath/LICENSE
+include deps/bpath/include/*.h
+include deps/bpath/src/bpath.c
+include deps/bpath/src/bpath_astar.c
+include deps/bpath/src/bpath_routing.c
+include deps/bpath/src/bpath_compact.c
+include deps/bpath/src/common.c
+include deps/bpath/src/workspace.c
+include deps/bpath/src/dmmsy_internal.h
+include deps/bpath/src/bpath_internal.h
+include deps/bpath/src/bpath_kernels_inc.h
+include deps/bpath/src/bpath_astar_inc.h
+include deps/bpath/src/bpath_routing_inc.h
+recursive-include src *.py *.c
+recursive-include tests *.py *.c *.json *.txt
+recursive-include lean *.lean *.toml lean-toolchain

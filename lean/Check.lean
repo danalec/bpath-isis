@@ -1,0 +1,16 @@
+import Isis
+
+#print axioms BpathIsis.two_way_admit_symm
+#print axioms BpathIsis.wide_metric_clamped_le
+#print axioms BpathIsis.wide_metric_path_no_u32_overflow
+#print axioms BpathIsis.pseudonode_cycle_pos_weight
+#print axioms BpathIsis.ecmp_tight_walk_no_cycle
+#print axioms BpathIsis.overload_blocks_transit
+#print axioms BpathIsis.updown_bit_monotone_no_loop
+#print axioms BpathIsis.nearest_att_border_optimal
+#print axioms BpathIsis.flex_algo_affinity_admits_iff
+#print axioms BpathIsis.flex_algo_constraint_subset_walk
+#print axioms BpathIsis.tilfa_pq_repair_avoids_failure
+#print axioms BpathIsis.tilfa_adj_pq_repair_avoids_failure
+#print axioms BpathIsis.tilfa_qspace_suffix_sound
+#print axioms BpathIsis.ecmp_equal_split_conserves_flow

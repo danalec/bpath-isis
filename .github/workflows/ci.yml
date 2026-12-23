@@ -1,0 +1,195 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  c99-tests-and-sanitizers:
+    name: C99 GCC+Clang, ASan+UBSan & Static Analysis
+    if: github.event_name != 'pull_request' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install compilers, CMake & static analysis tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc clang clang-tidy lld llvm cmake ninja-build python3
+
+      - name: GCC Release build & CTest (-Werror)
+        run: |
+          cmake -S . -B build/gcc-release -G Ninja -DCMAKE_C_COMPILER=gcc \
+            -DCMAKE_BUILD_TYPE=Release -DBPATH_ISIS_WERROR=ON \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+          cmake --build build/gcc-release -j
+          ctest --test-dir build/gcc-release --output-on-failure -V
+
+      - name: CMake install & package export smoke check
+        run: |
+          cmake --install build/gcc-release --prefix build/install-prefix
+          test -f build/install-prefix/lib/cmake/bpath_isis/bpath_isisConfig.cmake
+          test -f build/install-prefix/include/bpath_isis/bpath_isis.h
+
+      - name: Clang Release build & CTest (-Werror)
+        run: |
+          cmake -S . -B build/clang-release -G Ninja -DCMAKE_C_COMPILER=clang \
+            -DCMAKE_BUILD_TYPE=Release -DBPATH_ISIS_WERROR=ON \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+          cmake --build build/clang-release -j
+          ctest --test-dir build/clang-release --output-on-failure -V
+
+      - name: Clang ASan + UBSan build & CTest
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: |
+          cmake -S . -B build/asan -G Ninja -DCMAKE_C_COMPILER=clang \
+            -DCMAKE_BUILD_TYPE=Debug -DBPATH_ISIS_WERROR=ON \
+            -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" \
+            -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+          cmake --build build/asan -j
+          ctest --test-dir build/asan --output-on-failure -V
+
+      - name: Static analysis (clang-tidy)
+        run: |
+          clang-tidy -p build/clang-release \
+            --checks='-*,bugprone-*,clang-analyzer-*,-bugprone-easily-swappable-parameters,-bugprone-branch-clone,-bugprone-reserved-identifier,-bugprone-signed-bitwise,-bugprone-narrowing-conversions,-clang-analyzer-security.ArrayBound,-clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling' \
+            --warnings-as-errors='*' \
+            src/bpath_isis.c src/bpath_isis_cli.c
+
+      - name: Reproducible zero-CDN HTML report gate
+        run: |
+          python3 -Wall -B tools/render_report.py
+          git diff --exit-code results/bpath_isis_report.html
+
+  python-and-parsers:
+    name: Python Build & pytest (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    if: github.event_name != 'pull_request' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+    timeout-minutes: 30
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.10", "3.12", "3.13"]
+        exclude:
+          - os: macos-latest
+            python-version: "3.10"
+          - os: windows-latest
+            python-version: "3.10"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install build & test dependencies
+        run: python -m pip install --upgrade pip setuptools wheel pytest networkx
+
+      - name: Build C99 extension & install bpath-isis
+        run: python -m pip install --no-build-isolation -e .
+
+      - name: Run multi-vendor LSDB & NetworkX parity suite
+        run: pytest -v
+
+      - name: Verify source distribution (sdist) build & install
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        run: |
+          python -m pip install build
+          python -m build --sdist --outdir dist
+          python -m pip install --no-build-isolation --no-deps --force-reinstall dist/*.tar.gz
+          pytest -v
+
+  live-frr-isisd-parity:
+    name: Live FRRouting 10.2.1 (6-Router 30/30 RIB Parity)
+    if: github.event_name != 'pull_request' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build & install bpath-isis
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install --no-build-isolation -e .
+      - name: Boot 6 live FRRouting 10.2.1 routers & verify 30/30 RIB + ECMP parity
+        run: python tools/verify_live_frr.py --driver docker
+
+  lean4-formal-proofs:
+    name: Lean 4 & Axiom Audit
+    if: github.event_name != 'pull_request' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Isis.lean & audit all 14 theorems (zero sorry, standard axioms)
+        run: |
+          cd lean
+          BUILD_OUT=$(lake build --no-ansi 2>&1)
+          echo "$BUILD_OUT"
+          if printf '%s\n' "$BUILD_OUT" | grep -Eq 'warning:|⚠'; then
+            echo "ERROR: Lean build emitted warnings" >&2
+            exit 1
+          fi
+          OUT=$(lake env lean -DwarningAsError=true Check.lean 2>&1)
+          echo "$OUT"
+          python3 -c '
+          import sys
+          out = sys.argv[1]
+          expected = [
+            "BpathIsis.two_way_admit_symm",
+            "BpathIsis.wide_metric_clamped_le",
+            "BpathIsis.wide_metric_path_no_u32_overflow",
+            "BpathIsis.pseudonode_cycle_pos_weight",
+            "BpathIsis.ecmp_tight_walk_no_cycle",
+            "BpathIsis.overload_blocks_transit",
+            "BpathIsis.updown_bit_monotone_no_loop",
+            "BpathIsis.nearest_att_border_optimal",
+            "BpathIsis.flex_algo_affinity_admits_iff",
+            "BpathIsis.flex_algo_constraint_subset_walk",
+            "BpathIsis.tilfa_pq_repair_avoids_failure",
+            "BpathIsis.tilfa_adj_pq_repair_avoids_failure",
+            "BpathIsis.tilfa_qspace_suffix_sound",
+            "BpathIsis.ecmp_equal_split_conserves_flow",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          lines = [l.strip() for l in out.splitlines() if l.strip()]
+          assert len(lines) == len(expected), f"expected {len(expected)} lines, got {len(lines)}"
+          for name, line in zip(expected, lines):
+            assert name in line, f"missing {name} in {line}"
+            assert "sorryAx" not in line, f"sorryAx found: {line}"
+            if "does not depend on any axioms" not in line:
+              rhs = line.split("[", 1)[1].split("]", 1)[0]
+              used = {x.strip() for x in rhs.split(",") if x.strip()}
+              assert used <= allowed, f"unexpected axioms {used} in {line}"
+          print("OK: all 14 Lean 4 theorems verified under standard axioms only!")
+          ' "$OUT"

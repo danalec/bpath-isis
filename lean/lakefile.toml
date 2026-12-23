@@ -1,0 +1,10 @@
+name = "bpath_isis_lean"
+version = "0.1.0"
+defaultTargets = ["Isis"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Isis"
+roots = ["Isis"]

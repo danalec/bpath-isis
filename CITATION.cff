@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "bpath-isis: Exact C99 Service Provider IS-IS ECMP, Flex-Algo, TI-LFA, and Resilience Engine"
+message: "If you use bpath-isis in academic research or network engineering studies, please cite it using this metadata."
+type: software
+authors:
+  - given-names: Dan
+    family-names: Alec
+    email: danalec@gmail.com
+repository-code: "https://github.com/danalec/bpath-isis"
+license: Apache-2.0
+version: 0.1.0
+date-released: "2026-12-23"
+keywords:
+  - is-is
+  - spf
+  - ecmp
+  - ti-lfa
+  - flex-algo
+  - segment-routing
+  - srv6
+  - traffic-engineering
+  - bgp-ls
+  - lean4
