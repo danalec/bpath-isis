@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bpath-isis"
+version = "0.1.0"
+description = "Exact C99 + SIMD Service Provider IS-IS ECMP, Flex-Algo (RFC 9350), TI-LFA (RFC 9855 SR-MPLS & SRv6 uSID), and N-1/N-2 Resilience Engine powered by bpath v0.2"
+readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Dan Alec", email = "danalec@gmail.com" }]
+keywords = [
+    "isis",
+    "is-is",
+    "spf",
+    "ecmp",
+    "ti-lfa",
+    "flex-algo",
+    "segment-routing",
+    "srv6",
+    "bgp-ls",
+    "traffic-engineering",
+    "frrouting",
+    "junos",
+    "huawei-vrp",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Telecommunications Industry",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+networkx = ["networkx>=3.0"]
+dev = ["pytest>=7.0", "networkx>=3.0"]
+
+[project.urls]
+Homepage = "https://github.com/danalec/bpath-isis"
+Repository = "https://github.com/danalec/bpath-isis"
+Engine = "https://github.com/danalec/bpath"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

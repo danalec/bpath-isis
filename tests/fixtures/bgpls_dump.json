@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    { "protocol_id": "ISIS_L2", "igp_router_id": "1921.6800.1001.00", "node_name": "PE1-BJ", "sr_node_sid": 16001, "node_msd": 10, "flex_algos": [128], "srv6_locator": "2001:db8:1001::" },
+    { "protocol_id": "ISIS_L2", "igp_router_id": "1921.6800.1001.01" },
+    { "protocol_id": "ISIS_L2", "igp_router_id": "1921.6800.1002.00", "node_name": "P1-SH", "sr_node_sid": 16002, "node_msd": 10, "flex_algos": [128], "srv6_locator": "2001:db8:1002::" },
+    { "protocol_id": "ISIS_L2", "igp_router_id": "1921.6800.1003.00", "node_name": "P2-GZ", "sr_node_sid": 16003, "node_msd": 10, "flex_algos": [128], "srv6_locator": "2001:db8:1003::" },
+    { "protocol_id": "ISIS_L2", "igp_router_id": "1921.6800.1004.00", "node_name": "P3-CD-OL", "overload_bit": true, "sr_node_sid": 16004, "node_msd": 10, "flex_algos": [128], "srv6_locator": "2001:db8:1004::" },
+    { "protocol_id": "ISIS_L2", "igp_router_id": "1921.6800.1005.00", "node_name": "PE2-SZ", "sr_node_sid": 16005, "node_msd": 10, "flex_algos": [128], "srv6_locator": "2001:db8:1005::" }
+  ],
+  "links": [
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1001.00", "remote_igp_router_id": "1921.6800.1001.01", "igp_metric": 10, "unidirectional_link_delay": 100 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1001.01", "remote_igp_router_id": "1921.6800.1001.00", "igp_metric": 0 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1002.00", "remote_igp_router_id": "1921.6800.1001.01", "igp_metric": 10, "unidirectional_link_delay": 100 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1001.01", "remote_igp_router_id": "1921.6800.1002.00", "igp_metric": 0 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1003.00", "remote_igp_router_id": "1921.6800.1001.01", "igp_metric": 10, "unidirectional_link_delay": 100 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1001.01", "remote_igp_router_id": "1921.6800.1003.00", "igp_metric": 0 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1001.00", "remote_igp_router_id": "1921.6800.1004.00", "igp_metric": 5, "unidirectional_link_delay": 50 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1004.00", "remote_igp_router_id": "1921.6800.1001.00", "igp_metric": 5, "unidirectional_link_delay": 50 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1004.00", "remote_igp_router_id": "1921.6800.1005.00", "igp_metric": 5, "unidirectional_link_delay": 50 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1005.00", "remote_igp_router_id": "1921.6800.1004.00", "igp_metric": 5, "unidirectional_link_delay": 50 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1002.00", "remote_igp_router_id": "1921.6800.1005.00", "igp_metric": 20, "unidirectional_link_delay": 900, "ext_admin_group": "0x1", "adj_sid": 48025 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1005.00", "remote_igp_router_id": "1921.6800.1002.00", "igp_metric": 20, "unidirectional_link_delay": 900, "ext_admin_group": "0x1", "adj_sid": 48052 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1003.00", "remote_igp_router_id": "1921.6800.1005.00", "igp_metric": 20, "unidirectional_link_delay": 250, "ext_admin_group": "0x2", "adj_sid": 48035 },
+    { "protocol_id": "ISIS_L2", "local_igp_router_id": "1921.6800.1005.00", "remote_igp_router_id": "1921.6800.1003.00", "igp_metric": 20, "unidirectional_link_delay": 250, "ext_admin_group": "0x2", "adj_sid": 48053 }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "version": "0.1.0",
+  "timestamp_utc": "2026-12-23T18:21:39Z",
+  "provenance": {
+    "hostname": "pod158c",
+    "os": "Linux 7.3.8-1-cachyos",
+    "cpu": "AMD Ryzen 7 255 w/ Radeon 780M Graphics",
+    "python": "3.14.10",
+    "networkx": "3.7",
+    "detected_simd_kernel": "avx512",
+    "threads": 10
+  },
+  "workloads": {
+    "flex_algo_8slice_2500": {
+      "routers": 2500,
+      "directed_links": 12366,
+      "slices": 8,
+      "networkx_ms": 185.3784,
+      "bpath_isis_1t_ms": 10.9883,
+      "bpath_isis_mt_ms": 8.5354,
+      "threads_used": 8,
+      "speedup_1t_vs_nx": 16.87,
+      "speedup_mt_vs_nx": 21.72
+    },
+    "tilfa_full_500": {
+      "routers": 500,
+      "directed_links": 2488,
+      "protected_pairs": 249500,
+      "coverage_pct": 100.0,
+      "count_0sid": 207615,
+      "count_1sid": 40924,
+      "count_2sid": 847,
+      "count_3plus_sid": 114,
+      "msd_violations": 0,
+      "networkx_projected_ms": 15434.251,
+      "c99_heap_1t_ms": 767.014,
+      "bpath_isis_1t_ms": 442.62,
+      "bpath_isis_mt_ms": 94.108,
+      "speedup_1t_vs_heap": 1.73,
+      "speedup_mt_vs_heap": 8.15,
+      "speedup_mt_vs_nx": 164.0
+    },
+    "n2_sweep_80": {
+      "routers": 80,
+      "bidir_links": 184,
+      "scenarios": 16836,
+      "demands": 80,
+      "worst_utilization_pct": 97.68,
+      "networkx_projected_ms": 225572.38,
+      "bpath_isis_1t_ms": 1580.777,
+      "bpath_isis_mt_ms": 315.475,
+      "speedup_1t_vs_nx": 142.7,
+      "speedup_mt_vs_nx": 715.0
+    },
+    "hyperscale_10k": {
+      "routers": 10000,
+      "directed_links": 48948,
+      "networkx_spf_ms": 31.082,
+      "c99_heap_spf_ms": 5.5809,
+      "bpath_isis_spf_ms": 5.1205,
+      "speedup_vs_nx": 6.1,
+      "speedup_vs_heap": 1.09,
+      "single_plr_9999dst_tilfa_ms": 37.0193
+    }
+  }
+}

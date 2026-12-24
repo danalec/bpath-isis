@@ -1,0 +1,100 @@
+{
+  "isis-database-information": [
+    {
+      "isis-database": [
+        {
+          "level": [{ "data": "2" }],
+          "isis-database-entry": [
+            {
+              "lsp-id": [{ "data": "PE1-BJ.00-00" }],
+              "system-id": [{ "data": "1921.6800.1001" }],
+              "lsp-attributes": [{ "data": "0x3" }],
+              "isis-tlv": [{
+                "hostname": [{ "data": "PE1-BJ" }],
+                "node-sid": [{ "data": "16001" }],
+                "node-msd": [{ "data": "10" }],
+                "srv6-locator": [{ "data": "2001:db8:1001::" }],
+                "flex-algos": [128]
+              }],
+              "is-neighbor": [
+                { "is-neighbor-id": [{ "data": "PE1-BJ.01" }], "metric": [{ "data": "10" }], "link-delay": [{ "data": "100" }] },
+                { "is-neighbor-id": [{ "data": "P3-CD-OL.00" }], "metric": [{ "data": "5" }], "link-delay": [{ "data": "50" }] }
+              ]
+            },
+            {
+              "lsp-id": [{ "data": "PE1-BJ.01-00" }],
+              "system-id": [{ "data": "1921.6800.1001" }],
+              "is-neighbor": [
+                { "is-neighbor-id": [{ "data": "PE1-BJ.00" }], "metric": [{ "data": "0" }] },
+                { "is-neighbor-id": [{ "data": "P1-SH.00" }], "metric": [{ "data": "0" }] },
+                { "is-neighbor-id": [{ "data": "P2-GZ.00" }], "metric": [{ "data": "0" }] }
+              ]
+            },
+            {
+              "lsp-id": [{ "data": "P1-SH.00-00" }],
+              "system-id": [{ "data": "1921.6800.1002" }],
+              "isis-tlv": [{
+                "hostname": [{ "data": "P1-SH" }],
+                "node-sid": [{ "data": "16002" }],
+                "node-msd": [{ "data": "10" }],
+                "srv6-locator": [{ "data": "2001:db8:1002::" }],
+                "flex-algos": [128]
+              }],
+              "is-neighbor": [
+                { "is-neighbor-id": [{ "data": "PE1-BJ.01" }], "metric": [{ "data": "10" }], "link-delay": [{ "data": "100" }] },
+                { "is-neighbor-id": [{ "data": "PE2-SZ.00" }], "metric": [{ "data": "20" }], "link-delay": [{ "data": "900" }], "admin-group": [{ "data": "0x1" }], "adj-sid": [{ "data": "48025" }] }
+              ]
+            },
+            {
+              "lsp-id": [{ "data": "P2-GZ.00-00" }],
+              "system-id": [{ "data": "1921.6800.1003" }],
+              "isis-tlv": [{
+                "hostname": [{ "data": "P2-GZ" }],
+                "node-sid": [{ "data": "16003" }],
+                "node-msd": [{ "data": "10" }],
+                "srv6-locator": [{ "data": "2001:db8:1003::" }],
+                "flex-algos": [128]
+              }],
+              "is-neighbor": [
+                { "is-neighbor-id": [{ "data": "PE1-BJ.01" }], "metric": [{ "data": "10" }], "link-delay": [{ "data": "100" }] },
+                { "is-neighbor-id": [{ "data": "PE2-SZ.00" }], "metric": [{ "data": "20" }], "link-delay": [{ "data": "250" }], "admin-group": [{ "data": "0x2" }], "adj-sid": [{ "data": "48035" }] }
+              ]
+            },
+            {
+              "lsp-id": [{ "data": "P3-CD-OL.00-00" }],
+              "system-id": [{ "data": "1921.6800.1004" }],
+              "lsp-attributes": [{ "data": "Overload" }],
+              "isis-tlv": [{
+                "hostname": [{ "data": "P3-CD-OL" }],
+                "node-sid": [{ "data": "16004" }],
+                "node-msd": [{ "data": "10" }],
+                "srv6-locator": [{ "data": "2001:db8:1004::" }],
+                "flex-algos": [128]
+              }],
+              "is-neighbor": [
+                { "is-neighbor-id": [{ "data": "PE1-BJ.00" }], "metric": [{ "data": "5" }], "link-delay": [{ "data": "50" }] },
+                { "is-neighbor-id": [{ "data": "PE2-SZ.00" }], "metric": [{ "data": "5" }], "link-delay": [{ "data": "50" }] }
+              ]
+            },
+            {
+              "lsp-id": [{ "data": "PE2-SZ.00-00" }],
+              "system-id": [{ "data": "1921.6800.1005" }],
+              "isis-tlv": [{
+                "hostname": [{ "data": "PE2-SZ" }],
+                "node-sid": [{ "data": "16005" }],
+                "node-msd": [{ "data": "10" }],
+                "srv6-locator": [{ "data": "2001:db8:1005::" }],
+                "flex-algos": [128]
+              }],
+              "is-neighbor": [
+                { "is-neighbor-id": [{ "data": "P1-SH.00" }], "metric": [{ "data": "20" }], "link-delay": [{ "data": "900" }], "admin-group": [{ "data": "0x1" }], "adj-sid": [{ "data": "48052" }] },
+                { "is-neighbor-id": [{ "data": "P2-GZ.00" }], "metric": [{ "data": "20" }], "link-delay": [{ "data": "250" }], "admin-group": [{ "data": "0x2" }], "adj-sid": [{ "data": "48053" }] },
+                { "is-neighbor-id": [{ "data": "P3-CD-OL.00" }], "metric": [{ "data": "5" }], "link-delay": [{ "data": "50" }] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

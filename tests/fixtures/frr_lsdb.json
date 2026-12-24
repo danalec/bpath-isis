@@ -1,0 +1,87 @@
+{
+  "areas": [
+    {
+      "area": "1",
+      "level-2": {
+        "lsp": [
+          {
+            "lsp": { "id": "1921.6800.1001.00-00", "ol": false, "att": false },
+            "tlv": {
+              "hostname": "PE1-BJ",
+              "node-sid": 16001,
+              "srv6-locator": "2001:db8:1001::",
+              "router-capability": { "node-msd": 10, "flex-algos": [128] },
+              "extended-is-reachability": [
+                { "id": "1921.6800.1001.01", "metric": 10, "unidirectional-link-delay": 100 },
+                { "id": "1921.6800.1004.00", "metric": 5, "unidirectional-link-delay": 50 }
+              ]
+            }
+          },
+          {
+            "lsp": { "id": "1921.6800.1001.01-00", "ol": false, "att": false },
+            "tlv": {
+              "extended-is-reachability": [
+                { "id": "1921.6800.1001.00", "metric": 0 },
+                { "id": "1921.6800.1002.00", "metric": 0 },
+                { "id": "1921.6800.1003.00", "metric": 0 }
+              ]
+            }
+          },
+          {
+            "lsp": { "id": "1921.6800.1002.00-00", "ol": false, "att": false },
+            "tlv": {
+              "hostname": "P1-SH",
+              "node-sid": 16002,
+              "srv6-locator": "2001:db8:1002::",
+              "router-capability": { "node-msd": 10, "flex-algos": [128] },
+              "extended-is-reachability": [
+                { "id": "1921.6800.1001.01", "metric": 10, "unidirectional-link-delay": 100 },
+                { "id": "1921.6800.1005.00", "metric": 20, "unidirectional-link-delay": 900, "ext-admin-group": "0x1", "adj-sid": 48025 }
+              ]
+            }
+          },
+          {
+            "lsp": { "id": "1921.6800.1003.00-00", "ol": false, "att": false },
+            "tlv": {
+              "hostname": "P2-GZ",
+              "node-sid": 16003,
+              "srv6-locator": "2001:db8:1003::",
+              "router-capability": { "node-msd": 10, "flex-algos": [128] },
+              "extended-is-reachability": [
+                { "id": "1921.6800.1001.01", "metric": 10, "unidirectional-link-delay": 100 },
+                { "id": "1921.6800.1005.00", "metric": 20, "unidirectional-link-delay": 250, "ext-admin-group": "0x2", "adj-sid": 48035 }
+              ]
+            }
+          },
+          {
+            "lsp": { "id": "1921.6800.1004.00-00", "ol": true, "att": false },
+            "tlv": {
+              "hostname": "P3-CD-OL",
+              "node-sid": 16004,
+              "srv6-locator": "2001:db8:1004::",
+              "router-capability": { "node-msd": 10, "flex-algos": [128] },
+              "extended-is-reachability": [
+                { "id": "1921.6800.1001.00", "metric": 5, "unidirectional-link-delay": 50 },
+                { "id": "1921.6800.1005.00", "metric": 5, "unidirectional-link-delay": 50 }
+              ]
+            }
+          },
+          {
+            "lsp": { "id": "1921.6800.1005.00-00", "ol": false, "att": false },
+            "tlv": {
+              "hostname": "PE2-SZ",
+              "node-sid": 16005,
+              "srv6-locator": "2001:db8:1005::",
+              "router-capability": { "node-msd": 10, "flex-algos": [128] },
+              "extended-is-reachability": [
+                { "id": "1921.6800.1002.00", "metric": 20, "unidirectional-link-delay": 900, "ext-admin-group": "0x1", "adj-sid": 48052 },
+                { "id": "1921.6800.1003.00", "metric": 20, "unidirectional-link-delay": 250, "ext-admin-group": "0x2", "adj-sid": 48053 },
+                { "id": "1921.6800.1004.00", "metric": 5, "unidirectional-link-delay": 50 }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
