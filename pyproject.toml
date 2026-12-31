@@ -7,8 +7,9 @@ name = "bpath-isis"
 version = "0.1.0"
 description = "Exact C99 + SIMD Service Provider IS-IS ECMP, Flex-Algo (RFC 9350), TI-LFA (RFC 9855 SR-MPLS & SRv6 uSID), and N-1/N-2 Resilience Engine powered by bpath v0.2"
 readme = "README.md"
+# Dual-licensed: AGPL-3.0-only (LICENSE) or Commercial (LICENSE-COMMERCIAL.md); SPDX kept valid for PyPI/PEP 639.
 license = "AGPL-3.0-only"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "LICENSE-COMMERCIAL.md"]
 requires-python = ">=3.10"
 authors = [{ name = "Dan Alec", email = "danalec@gmail.com" }]
 keywords = [
